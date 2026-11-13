@@ -1,4 +1,3 @@
-# GitLab Webhook Setup
 
 Glint does nothing until GitLab sends it events. This page covers adding the webhook, choosing an authentication mode and checking that deliveries work.
 

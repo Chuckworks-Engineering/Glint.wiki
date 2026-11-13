@@ -1,4 +1,3 @@
-# Development
 
 How to work on Glint's code: local setup, tests, conventions and the contribution workflow. The short version is in [CONTRIBUTING.md](https://github.com/smith8ca/Glint/blob/main/CONTRIBUTING.md).
 

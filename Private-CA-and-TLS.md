@@ -1,4 +1,3 @@
-# Private CA and TLS
 
 Many self-hosted GitLab instances use a certificate from an internal or self-signed certificate authority. Node.js only trusts the public CAs it ships with, so without extra configuration every GitLab API call from Glint fails with an error such as `self-signed certificate in certificate chain` or `unable to get local issuer certificate`.
 

@@ -1,4 +1,3 @@
-# Deployment
 
 Glint is a single stateless HTTP service. Run it however you run other small services; this page covers the common options.
 

@@ -1,4 +1,3 @@
-# Security
 
 Glint holds two powerful credentials (a GitLab `api` token and an Anthropic API key), accepts requests from the network, and sends source code to a third party. This page describes what it protects against, what it doesn't, and how to deploy it safely.
 

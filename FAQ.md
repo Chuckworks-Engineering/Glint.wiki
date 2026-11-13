@@ -1,4 +1,3 @@
-# FAQ
 
 ### Does Glint need GitLab Premium or Ultimate?
 

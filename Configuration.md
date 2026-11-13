@@ -1,4 +1,3 @@
-# Configuration
 
 Glint is configured entirely through environment variables. It reads them once, at startup, and exits with an error if anything required is missing or invalid — so a bad setting shows up when you deploy, not on the first webhook.
 

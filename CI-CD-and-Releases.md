@@ -1,4 +1,3 @@
-# CI/CD and Releases
 
 Glint ships pipelines for GitHub Actions (used by this repository) and for self-hosted GitLab (for people who mirror Glint into their own GitLab). Both follow the same model: work merges into `dev`, and every merge into `main` cuts a patch release.
 

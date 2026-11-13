@@ -1,4 +1,3 @@
-# API Reference
 
 The HTTP endpoints Glint exposes, the GitLab payload fields it reads, the GitLab API calls it makes, and what it writes back.
 

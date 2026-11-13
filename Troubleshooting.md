@@ -1,4 +1,3 @@
-# Troubleshooting
 
 Start with Glint's log (`docker logs glint`, `journalctl -u glint`) and GitLab's webhook history (**Settings → Webhooks → Edit → Recent events**). Between them they show almost every problem.
 

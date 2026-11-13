@@ -1,4 +1,3 @@
-# Architecture
 
 Glint is deliberately small: one Express app, two API clients and no storage. This page explains how the pieces fit and why.
 

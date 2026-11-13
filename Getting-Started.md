@@ -1,4 +1,3 @@
-# Getting Started
 
 This page takes you from nothing to an AI summary on a real merge request. It uses the published Docker image; to run from source instead, see [Deployment](Deployment#run-with-nodejs).
 
