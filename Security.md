@@ -1,5 +1,5 @@
 
-Glint holds two powerful credentials (a GitLab `api` token and an Anthropic API key), accepts requests from the network, and sends source code to a third party. This page describes what it protects against, what it doesn't, and how to deploy it safely.
+Glint holds two powerful credentials (a GitLab `api` token and an AI provider API key), accepts requests from the network, and, unless you use a local model, sends source code to a third party. This page describes what it protects against, what it doesn't, and how to deploy it safely.
 
 ---
 
@@ -25,9 +25,14 @@ MR titles, descriptions, diffs and commit messages are sent to Claude verbatim. 
 
 Glint gives Claude **no tools** and only ever posts the text it returns, so the impact is limited to misleading or unwanted content in a comment or release description. Treat AI output as untrusted: it is labelled as AI-generated, and reviewers should read the diff themselves.
 
-### Data sent to Anthropic
+### Data sent to the AI provider
 
-For every MR summary, Glint sends the MR metadata and up to 20,000 characters of diff to the Anthropic API; for every release, the commit log and diff between tags. Don't enable Glint on projects whose code must not be shared with a third-party AI provider, and check that your use complies with your organisation's policies and [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms).
+For every MR summary, Glint sends the MR metadata and up to 20,000 characters of diff (`MAX_DIFF_CHARS`) to the configured provider; for every release, the commit log and diff between tags. By default that is the Anthropic API. With `AI_PROVIDER=openai-compatible` it is whatever server `OPENAI_BASE_URL` points at.
+
+- **Hosted providers** (Anthropic, OpenAI, Gemini, OpenRouter, …): don't enable Glint on projects whose code must not be shared with a third party, and check that your use complies with your organisation's policies and the provider's terms (for example [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms)).
+- **Local models** (Ollama, LM Studio, vLLM on your own hardware): the content stays on your network. This is the option for code that must not leave it. See [Configuration → AI providers](Configuration#ai-providers).
+- **Plain `http://` base URLs** send the diff, and any `OPENAI_API_KEY`, unencrypted. Keep them to localhost or a network you trust.
+- **Anyone who can change `OPENAI_BASE_URL`** decides where your code is sent. Protect the env file like the credentials in it.
 
 ### Token reach
 
@@ -47,7 +52,7 @@ On every new release, Glint **replaces** the release description. Text you wrote
 4. **Restrict network access.** Only GitLab needs to reach `/webhook`; firewall or proxy-allowlist everything else. `/health` needs no exposure beyond the host or orchestrator.
 5. **Protect the env file** (`chmod 600`, owned by the service user) and keep it out of version control. The repository's `.gitignore` and `.dockerignore` already exclude `.env`.
 6. **Pin the image** to a `vX.Y.Z` tag and update deliberately.
-7. **Set an Anthropic spend limit** in the Anthropic Console so a burst of MRs, or a leaked key, can't run up an unbounded bill.
+7. **Set a spend limit** with your hosted provider (for Anthropic, in the Anthropic Console) so a burst of MRs, or a leaked key, can't run up an unbounded bill.
 8. **Collect logs.** Failures in background processing only appear in Glint's log.
 
 ---

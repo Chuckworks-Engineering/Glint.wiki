@@ -4,12 +4,12 @@
 
 ![Glint](https://raw.githubusercontent.com/smith8ca/Glint/main/assets/png/social-preview.png)
 
-**Glint** is a small Node.js/TypeScript service that receives GitLab webhooks and uses [Claude](https://www.anthropic.com/claude) (Anthropic) to:
+**Glint** is a small Node.js/TypeScript service that receives GitLab webhooks and uses [Claude](https://www.anthropic.com/claude) (Anthropic), or any OpenAI-compatible model including local ones served by [Ollama](https://ollama.com/), to:
 
 - **Summarise merge requests** — when an MR is opened or reopened, Glint reads its diff and posts a structured review comment (summary, key changes, things to look at).
 - **Write release notes** — when a release is created, Glint compares the new tag with the previous release and fills in the release description with categorised notes.
 
-It runs on your own infrastructure next to GitLab. The only traffic that leaves your network is the request to the Anthropic API.
+It runs on your own infrastructure next to GitLab. The only traffic that leaves your network is the request to the AI provider, and with a local model nothing leaves it at all.
 
 ---
 
@@ -57,7 +57,7 @@ Glint answers the webhook straight away and does the slow work (GitLab API calls
 | :--- | :--- |
 | **Runtime** | Node.js 22+, or the Docker image `ghcr.io/smith8ca/glint` (`linux/amd64`, `linux/arm64`) |
 | **GitLab** | Self-hosted CE or EE, any tier. Uses only the free-tier Webhooks, Merge Requests, Notes, Repository and Releases APIs |
-| **Credentials** | A GitLab access token with `api` scope and an Anthropic API key |
+| **Credentials** | A GitLab access token with `api` scope, and an Anthropic API key or an [OpenAI-compatible endpoint](Configuration#ai-providers) |
 | **State** | None. No database, no queue; safe to restart at any time |
 | **Licence** | MIT |
 

@@ -7,7 +7,7 @@ Glint is a single stateless HTTP service. Run it however you run other small ser
 | :--- | :--- |
 | GitLab → Glint | GitLab must reach `http(s)://<glint-host>:<port>/webhook` |
 | Glint → GitLab | HTTPS (or HTTP) to `GITLAB_BASE_URL` |
-| Glint → Anthropic | HTTPS to `api.anthropic.com` |
+| Glint → AI provider | HTTPS to `api.anthropic.com`, or to the host in `OPENAI_BASE_URL` (for example a local Ollama on port 11434) |
 
 ---
 

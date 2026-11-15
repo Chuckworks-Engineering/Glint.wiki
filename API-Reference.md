@@ -146,7 +146,7 @@ Claude is asked for three sections, and Glint wraps the reply:
 *This summary was generated automatically. Please verify before relying on it.*
 ```
 
-The prompt includes the MR title, author, source and target branches, description, and each changed file's diff labelled as new, deleted or renamed. If the combined diff text is over 20,000 characters it is cut and Claude is told so.
+The prompt includes the MR title, author, source and target branches, description, and each changed file's diff labelled as new, deleted or renamed. If the combined diff text is over 20,000 characters (`MAX_DIFF_CHARS`) it is cut and the model is told so.
 
 ### Release description
 
@@ -157,4 +157,4 @@ Claude is asked for user-facing Markdown under whichever of these headings apply
 *Release notes generated automatically by AI. Please review before publishing.*
 ```
 
-The commit log is capped at 15,000 characters and the diff at 20,000. Both replies are limited to 1,024 output tokens.
+The commit log is capped at 15,000 characters and the diff at 20,000 (`MAX_DIFF_CHARS`). With Anthropic, both replies are limited to 1,024 output tokens; the OpenAI-compatible provider sends no limit. Both providers receive the same prompts.

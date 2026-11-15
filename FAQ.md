@@ -13,19 +13,19 @@ No. The webhook payloads and API calls are GitLab-specific.
 
 ### What does it cost to run?
 
-The service itself is tiny (a Node.js process using tens of MB of memory). The running cost is the Anthropic API: one request per opened MR and one per release, each with up to about 20,000 characters of diff and up to 1,024 output tokens. See [Anthropic's pricing](https://www.anthropic.com/pricing) for the model you choose, and set a spend limit in the Anthropic Console.
+The service itself is tiny (a Node.js process using tens of MB of memory). The running cost is the AI provider: one request per opened MR and one per release, each with up to about 20,000 characters of diff. With Anthropic (the default, replies limited to 1,024 output tokens), see [Anthropic's pricing](https://www.anthropic.com/pricing) for the model you choose and set a spend limit in the Anthropic Console. With a local model through Ollama there is no per-request cost, only your own hardware.
 
-### Which Claude model does it use?
+### Which model does it use?
 
-`claude-sonnet-4-6` unless you set `ANTHROPIC_MODEL`. Any model your key can access works.
+`claude-sonnet-4-6` unless you set `ANTHROPIC_MODEL`; any Claude model your key can access works. With the OpenAI-compatible provider it uses whatever you set in `OPENAI_MODEL`.
 
 ### Can I use OpenAI, a local model or Ollama?
 
-Not yet. A provider abstraction with OpenAI, Azure OpenAI, Gemini and Ollama support is planned in Phase 4 of the [roadmap](https://github.com/smith8ca/Glint/blob/main/ROADMAP.md).
+Yes, since v0.1.20. Set `AI_PROVIDER=openai-compatible` and point `OPENAI_BASE_URL` at any server that implements the OpenAI Chat Completions API: OpenAI, a local Ollama, LM Studio, vLLM, OpenRouter or Gemini's OpenAI-compatible endpoint. See [Configuration → AI providers](Configuration#ai-providers). Only Anthropic and Ollama are tested by the maintainers, and Azure OpenAI isn't supported yet. Expect weaker summaries from small local models.
 
 ### Is my code sent anywhere?
 
-Yes: to the Anthropic API, and only there. Each MR summary sends the MR's title, description, author, branches and diff (truncated at 20,000 characters); each release sends commit messages and the diff between releases. Nothing is stored by Glint. See [Security → Data sent to Anthropic](Security#data-sent-to-anthropic).
+Yes: to the configured AI provider, and only there. That is the Anthropic API by default, or the server at `OPENAI_BASE_URL`. If that server is a local model on your own network, your code doesn't leave it. Each MR summary sends the MR's title, description, author, branches and diff (truncated at 20,000 characters by default); each release sends commit messages and the diff between releases. Nothing is stored by Glint. See [Security → Data sent to the AI provider](Security#data-sent-to-the-ai-provider).
 
 ### Why didn't it comment when I pushed new commits?
 
@@ -44,7 +44,7 @@ Yes. On release creation Glint replaces the release description with the generat
 | Limit | Value |
 | :--- | :--- |
 | Files per MR | First 100 |
-| Diff text sent to Claude | 20,000 characters |
+| Diff text sent to the model | 20,000 characters (`MAX_DIFF_CHARS`) |
 | Commit log for release notes | 15,000 characters |
 | Commits for a first release | 100 |
 | Releases searched for the previous one | 10 most recent |
@@ -61,7 +61,7 @@ No. If GitLab or Anthropic returns an error during processing, Glint logs it and
 
 ### Can I change the prompt?
 
-Only in code, in `webhook-receiver/src/services/claude.ts`. Configurable prompt templates are planned (Phase 2).
+Only in code, in `webhook-receiver/src/services/prompts.ts` (shared by both providers). Configurable prompt templates are planned (Phase 2).
 
 ### Can I run it on a Raspberry Pi?
 

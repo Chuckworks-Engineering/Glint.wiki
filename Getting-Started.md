@@ -9,7 +9,7 @@ This page takes you from nothing to an AI summary on a real merge request. It us
 | :--- | :--- |
 | A self-hosted GitLab instance | CE or EE, any tier. You need **Maintainer** access to the project you want reviewed (to add a webhook). |
 | A GitLab access token with `api` scope | A personal access token, or better a project/group access token or a dedicated bot user — see [Configuration → GitLab token](Configuration#gitlab-token). |
-| An Anthropic API key | Create one in the [Anthropic Console](https://console.anthropic.com/). Each summary is one API call and is billed to this key. |
+| An AI provider | By default an Anthropic API key from the [Anthropic Console](https://console.anthropic.com/); each summary is one API call billed to it. Since v0.1.20 you can use an OpenAI-compatible server instead, such as OpenAI or a local Ollama: see [Configuration → AI providers](Configuration#ai-providers). |
 | A host GitLab can reach over HTTP(S) | Glint listens on port `3000` by default. GitLab must be able to send requests to it. |
 | Docker | Or Node.js 22+ if you run it without Docker. |
 
@@ -77,12 +77,12 @@ Save the webhook. If GitLab refuses the URL with *"Invalid url given"*, see [Tro
 ## 5. Try it
 
 1. Open a new merge request in the project (or close and reopen an existing one).
-2. Within a few seconds Glint logs:
+2. Within a few seconds Glint logs three JSON lines (plain `[webhook] …` text before v0.1.18):
 
-   ```
-   [webhook] Processing MR !12 in project 34…
-   [webhook] Sending 3 diffs to Claude…
-   [webhook] Posted AI summary to MR !12
+   ```json
+   {"level":"info","event":"merge_request","projectId":34,"mrIid":12,"msg":"Processing merge request", …}
+   {"level":"info","event":"merge_request","projectId":34,"mrIid":12,"diffs":3,"msg":"Sending diffs to the AI provider", …}
+   {"level":"info","event":"merge_request","projectId":34,"mrIid":12,"durationMs":8423,"msg":"Posted AI summary", …}
    ```
 
 3. The MR gets a comment headed **AI-Generated MR Summary**, posted as the user who owns `GITLAB_TOKEN`.

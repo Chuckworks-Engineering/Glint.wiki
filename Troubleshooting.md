@@ -63,10 +63,14 @@ A `413 Payload Too Large` means the JSON body exceeded Express's default 100 KB 
 | `failed with status 403` | The token's user can read the project but can't comment or edit releases. Give it Developer or above. |
 | `failed with status 404` | The token's user can't see the project, or `GITLAB_BASE_URL` is wrong (for example, includes `/api/v4` or a path). |
 | `certificate`, `self-signed`, `unable to get local issuer` | See [Certificate errors](#certificate-errors). |
-| `ENOTFOUND`, `ECONNREFUSED`, `ETIMEDOUT` | Glint can't reach GitLab or `api.anthropic.com` — DNS, firewall or proxy. |
+| `ENOTFOUND`, `ECONNREFUSED`, `ETIMEDOUT` | Glint can't reach GitLab or the AI provider (`api.anthropic.com`, or the host in `OPENAI_BASE_URL`) — DNS, firewall or proxy. For Ollama, check it's running and, from Docker, that the URL isn't `localhost` (use `host.docker.internal`). |
 | `authentication_error`, `401` from Anthropic | `ANTHROPIC_API_KEY` is wrong or revoked. |
 | `not_found_error` / model mentioned | `ANTHROPIC_MODEL` isn't a model your key can use. |
 | `rate_limit_error`, `overloaded_error`, `credit` / billing | Anthropic rate limit, temporary overload, or no credit. Check the Anthropic Console. Glint doesn't retry; close and reopen the MR to try again. |
+| `POST /chat/completions failed with status 401` | OpenAI-compatible provider: `OPENAI_API_KEY` is missing, wrong or revoked. |
+| `POST /chat/completions failed with status 404` | `OPENAI_MODEL` isn't available on that server (for Ollama, run `ollama pull <model>`), or `OPENAI_BASE_URL` is missing its `/v1` path. |
+| `Unexpected response structure from the OpenAI-compatible API` | The server replied without text. Often the diff overflowed a small model's context: lower `MAX_DIFF_CHARS`. Otherwise the server isn't really OpenAI-compatible. |
+| `timeout of 300000ms exceeded` | A local model took over five minutes. Use a smaller model, a GPU, or a lower `MAX_DIFF_CHARS`. |
 
 If nothing at all is logged after the `202`, check that you're looking at the right instance (several replicas, or an old container still running).
 
@@ -114,7 +118,8 @@ By design: only `open` and `reopen` actions are summarised. Pushing to an open M
 ## Summary is incomplete
 
 - MRs with more than 100 changed files: only the first 100 are fetched.
-- Diffs over 20,000 characters are cut, and the prompt says so; the summary may mention it.
+- Diffs over 20,000 characters (`MAX_DIFF_CHARS`) are cut, and the prompt says so; the summary may mention it.
+- Small local models can lose track of a long diff even under the limit. Lower `MAX_DIFF_CHARS` or use a larger model.
 - Replies are limited to 1,024 tokens, so very long summaries can stop mid-sentence.
 
 Smaller, focused MRs get better summaries. Filtering out lock files and generated code is on the [roadmap](https://github.com/smith8ca/Glint/blob/main/ROADMAP.md).
@@ -126,11 +131,11 @@ Smaller, focused MRs get better summaries. Filtering out lock files and generate
 | Message | Fix |
 | :--- | :--- |
 | `WEBHOOK_SECRET not found in webhook-receiver/.env` | The harness signs its request with the secret token; set `WEBHOOK_SECRET`. |
-| `ANTHROPIC_API_KEY not found` | Set it in `webhook-receiver/.env`. |
+| `ANTHROPIC_API_KEY not found` | Set it in `webhook-receiver/.env`, or set `AI_PROVIDER=openai-compatible` with `OPENAI_MODEL` to test the other provider. |
 | Receiver exits immediately | It's missing a required variable: `GITLAB_TOKEN` must be non-empty (any value works against the mock). |
 | `401` from the receiver | `WEBHOOK_SIGNING_TOKEN` is set, so the receiver ignores the harness's secret token. Comment it out while testing. |
 | `EADDRINUSE` | Ports 4000 or 3001 are taken. Set `MOCK_GITLAB_PORT` / `RECEIVER_PORT`. |
-| `Polling timed out` | Claude didn't answer within 60 s, or the receiver logged an error — read the `[receiver]` lines above. Raise `NOTE_TIMEOUT_MS` on slow connections. |
+| `Polling timed out` | The model didn't answer within 60 s, or the receiver logged an error — read the `[receiver]` lines above. Raise `NOTE_TIMEOUT_MS` on slow connections. |
 | `Cannot find module` | Run `npm install` in both `webhook-receiver/` and `e2e-test/`. |
 
 ---

@@ -18,7 +18,7 @@ flowchart LR
     G -- "HTTPS<br/>prompt with changes" --> A
 ```
 
-Only the call to Anthropic leaves your network.
+Only the call to the AI provider leaves your network. The diagrams show Anthropic, the default; with `AI_PROVIDER=openai-compatible` the same call goes to the server at `OPENAI_BASE_URL` instead, which can be a local model.
 
 ---
 
@@ -38,7 +38,10 @@ Glint/
 │   │   │   └── webhook.ts     # POST /webhook: validation, 202, background processing
 │   │   ├── services/
 │   │   │   ├── gitlab.ts      # GitLab REST client (axios), private-CA trust
-│   │   │   └── claude.ts      # Anthropic SDK client, prompts, truncation
+│   │   │   ├── ai.ts          # AiClient interface; picks the provider from AI_PROVIDER
+│   │   │   ├── prompts.ts     # Prompts and truncation, shared by both providers
+│   │   │   ├── claude.ts      # Anthropic SDK client
+│   │   │   └── openaiCompatible.ts  # OpenAI-compatible client (axios)
 │   │   ├── logger.ts          # pino logger (JSON lines, LOG_LEVEL)
 │   │   ├── utils/
 │   │   │   └── errors.ts      # Log-safe error descriptions
@@ -133,7 +136,7 @@ Payloads only supply the project ID, MR IID or tag, and those are validated. MR 
 
 ### Bounded prompts
 
-Diffs are cut at 20,000 characters and commit logs at 15,000, with a note telling Claude the input was truncated. This bounds cost and keeps requests well inside the model's context window. The trade-off is that very large MRs are summarised from their first files only.
+Diffs are cut at 20,000 characters (`MAX_DIFF_CHARS`) and commit logs at 15,000, with a note telling the model the input was truncated. This bounds cost and keeps requests well inside the model's context window. The trade-off is that very large MRs are summarised from their first files only.
 
 ### Trusting a private CA without losing the public ones
 
