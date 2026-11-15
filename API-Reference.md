@@ -36,6 +36,7 @@ It reports only that the HTTP server is running; it doesn't check GitLab or Anth
 
 **Processing order**
 
+0. Parse the JSON body → `400` if it is malformed, `413` if it is over the size limit. This happens before authentication.
 1. Authenticate → `401` on failure.
 2. Route on `X-Gitlab-Event` → `200 Ignored` for other events.
 3. Check `object_kind` → `200 Ignored` if it doesn't match the event.
@@ -52,14 +53,18 @@ It reports only that the HTTP server is running; it doesn't check GitLab or Anth
 | `200` | `{"message":"Ignored: action 'update'"}` | Merge request action other than `open`/`reopen` |
 | `200` | `{"message":"Ignored: release action 'update'"}` | Release action other than `create` |
 | `200` | `{"message":"Ignored: not a merge_request event"}` | `object_kind` doesn't match the header (likewise for releases) |
+| `400` | `{"error":"Bad Request: invalid JSON body"}` | The body isn't valid JSON (since v0.1.21; earlier versions returned an HTML error page) |
 | `400` | `{"error":"Bad Request: invalid project id or merge request iid"}` | `project.id` or `object_attributes.iid` isn't a positive integer |
 | `400` | `{"error":"Bad Request: invalid project id or release tag"}` | Bad `project.id`, or `tag` empty, over 255 characters, or containing whitespace/control characters |
 | `401` | `{"error":"Unauthorized: invalid webhook signature"}` | Signing token mode: signature missing, wrong or too old |
 | `401` | `{"error":"Unauthorized: invalid webhook token"}` | Secret token mode: `X-Gitlab-Token` missing or wrong |
+| `404` | `{"error":"Not Found"}` | Any path other than `/webhook` and `/health` |
+| `413` | `{"error":"Payload Too Large"}` | The body is over the 100 KB limit |
+| `500` | `{"error":"Internal Server Error"}` | An unexpected error. Details are in Glint's log, never in the response |
 
 A `202` says nothing about the outcome of the background work. Failures there are logged and not reported back to GitLab, and GitLab doesn't redeliver.
 
-Request bodies are parsed with Express's JSON parser and its default 100 KB limit.
+Request bodies are parsed with Express's JSON parser and its default 100 KB limit. Every response is JSON, and error responses never include stack traces or other internal details. A request with no body, or a body that isn't JSON, is treated as an empty payload and answered `200 Ignored`.
 
 ---
 

@@ -47,6 +47,8 @@ The response body says which mode failed. Glint also logs each rejection at `war
 
 ## Webhook returns 400
 
+A `400` with `invalid JSON body` means the request body wasn't valid JSON. GitLab always sends valid JSON, so this usually comes from a hand-written test request or a proxy that alters the body.
+
 The project ID or MR IID in the payload isn't a positive integer, or the release tag is empty, over 255 characters, or contains whitespace or control characters. Genuine GitLab payloads always pass, so this usually means a hand-made or modified test request.
 
 A `413 Payload Too Large` means the JSON body exceeded Express's default 100 KB limit.

@@ -23,7 +23,7 @@ git config core.hooksPath .githooks                      # enable the secret-sca
 
 ```bash
 cd webhook-receiver
-npm run dev      # ts-node, straight from src/ (no file watching: restart after edits)
+npm run dev      # tsx, straight from src/ (no file watching: restart after edits)
 npm run build    # compile to dist/ (tsconfig.build.json: tests excluded)
 npm start        # run dist/index.js
 ```

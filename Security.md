@@ -10,6 +10,7 @@ Glint holds two powerful credentials (a GitLab `api` token and an AI provider AP
 | **Webhook authentication** | Every `/webhook` request must carry a valid HMAC-SHA256 signature (`WEBHOOK_SIGNING_TOKEN`) or secret token (`WEBHOOK_SECRET`). Both are compared in constant time. Signed requests older than 5 minutes are rejected. |
 | **Input validation** | Project IDs and MR IIDs must be positive integers and release tags must be 1–255 characters with no whitespace or control characters; anything else gets `400` before any GitLab call. |
 | **Secrets in logs** | Failed GitLab calls are logged as a one-line summary (method, path, status, message). The raw HTTP client error, which would include the `PRIVATE-TOKEN` header, is never logged. |
+| **Error responses** | Errors are answered with a short JSON body and never include stack traces, file paths or other internal details; the image runs with `NODE_ENV=production`. (Before v0.1.21, malformed JSON returned Express's HTML error page with a stack trace, without needing a valid token. Upgrade if you run an older version.) |
 | **Fail-fast config** | Missing credentials, missing webhook authentication or an unreadable CA file stop the process at startup. |
 | **TLS** | Certificate verification is on by default; private CAs are trusted explicitly via `GITLAB_CA_FILE`. |
 | **Container** | Runs as a non-root user; production dependencies only; no secrets baked into the image. |
