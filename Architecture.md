@@ -39,6 +39,7 @@ Glint/
 │   │   ├── services/
 │   │   │   ├── gitlab.ts      # GitLab REST client (axios), private-CA trust
 │   │   │   └── claude.ts      # Anthropic SDK client, prompts, truncation
+│   │   ├── logger.ts          # pino logger (JSON lines, LOG_LEVEL)
 │   │   ├── utils/
 │   │   │   └── errors.ts      # Log-safe error descriptions
 │   │   └── __tests__/         # Vitest unit tests

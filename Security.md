@@ -54,4 +54,4 @@ On every new release, Glint **replaces** the release description. Text you wrote
 
 ## Reporting a vulnerability
 
-Please **don't** open a public issue for a security problem. Use **Report a vulnerability** on the repository's [Security tab](https://github.com/smith8ca/Glint/security) to contact the maintainer privately, with steps to reproduce and the affected version.
+Please **don't** open a public issue for a security problem. Use **Report a vulnerability** on the repository's [Security tab](https://github.com/smith8ca/Glint/security) to contact the maintainer privately, with steps to reproduce and the affected version. [`SECURITY.md`](https://github.com/smith8ca/Glint/blob/main/SECURITY.md) has the full policy: which versions get fixes (only the latest release), what's in scope, and what to expect after you report.

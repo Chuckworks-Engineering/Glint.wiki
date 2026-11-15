@@ -181,6 +181,6 @@ Check the [changelog](https://github.com/smith8ca/Glint/blob/main/CHANGELOG.md) 
 - [ ] Env file readable only by the service user (`chmod 600`)
 - [ ] TLS verification on; private CA trusted via `GITLAB_CA_FILE`
 - [ ] Only `/webhook` exposed beyond the host, ideally only to GitLab's address
-- [ ] Logs collected (stdout/stderr) so background failures are visible
+- [ ] Logs collected (stdout, JSON lines) so background failures are visible; `LOG_LEVEL` at `info` or `warn`
 
 More detail in [Security](Security).

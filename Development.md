@@ -24,9 +24,11 @@ git config core.hooksPath .githooks                      # enable the secret-sca
 ```bash
 cd webhook-receiver
 npm run dev      # ts-node, straight from src/ (no file watching: restart after edits)
-npm run build    # compile to dist/
+npm run build    # compile to dist/ (tsconfig.build.json: tests excluded)
 npm start        # run dist/index.js
 ```
+
+Logs are JSON lines. For readable output while developing, pipe them through pino-pretty: `npm run dev | npx pino-pretty`.
 
 To try it without GitLab, send a request by hand:
 
@@ -47,11 +49,12 @@ curl -i http://localhost:3000/webhook \
 cd webhook-receiver
 npm test                # Vitest, run once
 npm run test:coverage   # with V8 coverage; LCOV in coverage/
+npm run typecheck       # tsc --noEmit over source and tests
 ```
 
 The suite (100+ tests, about 99% line coverage) covers config loading, both authentication modes, payload validation, routing, the GitLab and Claude clients (mocked), private-CA trust and error formatting. It needs no network access and no credentials. CI runs it on every pull request.
 
-Tests live in `webhook-receiver/src/__tests__/`, mirroring the `src/` layout.
+Tests live in `webhook-receiver/src/__tests__/`, mirroring the `src/` layout. The build skips them (they never reach `dist/` or the image), so `npm run typecheck` is what type-checks them; CI runs it before the build. `src/__tests__/setup.ts` silences the logger during tests, and tests that assert on logging mock the `logger` module (see `routes/webhook.test.ts`).
 
 ---
 

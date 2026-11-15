@@ -24,7 +24,7 @@ Runs on **pull requests**, on demand (**Run workflow** / `workflow_dispatch`), a
 | Job | What it does |
 | :--- | :--- |
 | **Secret scan** | gitleaks over the full git history (pinned release binary, SHA-256 verified) |
-| **Build and test** | `npm ci`, TypeScript compile, Vitest with coverage; uploads the coverage report |
+| **Build and test** | `npm ci`, type check of source and tests (`npm run typecheck`), compile (tests excluded), Vitest with coverage; uploads the coverage report |
 | **Typecheck e2e harness** | Compiles `e2e-test/` (the e2e run itself needs an API key, so it isn't run in CI) |
 | **Docker build** | Builds the image without pushing |
 
@@ -81,8 +81,8 @@ The CI **Secret scan** job catches anything committed with `--no-verify`. For a 
 | `test` | `unit-test` | Every push | Vitest with LCOV report |
 | `test` | `sonar-scan` | MRs, `main`, `dev` | SonarQube analysis using the LCOV report (non-blocking) |
 | `secret-detection` | `secret_detection` | Every push | GitLab Secret Detection template |
-| `build` | `typecheck` | Every push | TypeScript compile |
-| `publish` | `release` | Push to `main` | Creates the next `vX.Y.Z` tag via the GitLab API |
+| `build` | `typecheck` | Every push | Type check of source and tests, then compile |
+| `publish` | `release` | Push to `main` | Creates the next `vX.Y.Z` tag via the GitLab API; exits without one if the commit is already tagged |
 | `publish` | `publish:dev` | Push to `dev` | Pushes `glint:dev` to the project's container registry |
 | `publish` | `publish:tag` | Tag `vX.Y.Z` | Pushes `:vX.Y.Z` and `:latest`, creates a GitLab Release |
 

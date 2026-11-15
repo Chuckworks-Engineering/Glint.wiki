@@ -1,6 +1,8 @@
 
 Start with Glint's log (`docker logs glint`, `journalctl -u glint`) and GitLab's webhook history (**Settings → Webhooks → Edit → Recent events**). Between them they show almost every problem.
 
+Since v0.1.18 the log is JSON, one object per line. To read it, pipe it through `npx pino-pretty`, or filter with `jq`: `docker logs glint | jq 'select(.level=="error" or .level=="warn")'`. Set `LOG_LEVEL=debug` to also see webhooks Glint ignored. See [Configuration → Logging](Configuration#logging).
+
 | Symptom | Section |
 | :--- | :--- |
 | Container or process exits at startup | [Glint won't start](#glint-wont-start) |
@@ -29,7 +31,7 @@ Glint validates its configuration before listening, and the last log line says w
 
 ## Webhook returns 401 Unauthorized
 
-The response body says which mode failed.
+The response body says which mode failed. Glint also logs each rejection at `warn` (`Rejected webhook: invalid token` or `invalid signature`) with the caller's `ip`, which helps tell a misconfigured webhook from someone probing the endpoint.
 
 **`invalid webhook token`** (secret token mode)
 - `WEBHOOK_SECRET` must match the webhook's **Secret token** exactly. Look for trailing spaces or a newline in the env file, and quotes that became part of the value.
@@ -53,9 +55,9 @@ A `413 Payload Too Large` means the JSON body exceeded Express's default 100 KB 
 
 ## Accepted but nothing is posted
 
-`202` only means the event was accepted. The work happens afterwards, and failures only appear in Glint's log as `[webhook] Error processing MR !N: …`. Common causes:
+`202` only means the event was accepted. The work happens afterwards, and failures only appear in Glint's log, at `error` level with `"msg":"Failed to process merge request"` (or `release`) and the cause in the `error` field, plus `projectId` and `mrIid` or `tag`. Versions before v0.1.18 log plain text: `[webhook] Error processing MR !N: …`. Common causes:
 
-| Log message contains | Cause and fix |
+| `error` field contains | Cause and fix |
 | :--- | :--- |
 | `failed with status 401` on a GitLab URL | `GITLAB_TOKEN` is invalid, expired or revoked. Create a new one with `api` scope. |
 | `failed with status 403` | The token's user can read the project but can't comment or edit releases. Give it Developer or above. |

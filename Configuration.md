@@ -31,6 +31,7 @@ At least one of `WEBHOOK_SECRET` or `WEBHOOK_SIGNING_TOKEN` must be set.
 | `GITLAB_CA_FILE` | No | — | Path to a PEM CA certificate or bundle to trust for GitLab, in addition to the public CAs. Checked at startup. |
 | `GITLAB_REJECT_UNAUTHORIZED` | No | `true` | Set to `false` to turn off TLS verification for GitLab. Last resort only. |
 | `PORT` | No | `3000` | Port the HTTP server listens on. |
+| `LOG_LEVEL` | No | `info` | `fatal`, `error`, `warn`, `info`, `debug`, `trace` or `silent`. Since v0.1.18; see [Logging](#logging). |
 
 ¹ If both are set, **only** the signing token is checked; requests that carry only `X-Gitlab-Token` are rejected. Configure GitLab to match.
 
@@ -71,6 +72,24 @@ Leave `GITLAB_REJECT_UNAUTHORIZED` unset. If your GitLab certificate is signed b
 
 In Docker, keep `PORT` at `3000`: the image's health check and the Compose port mapping both expect the container to listen on 3000. Change the **host** side of the mapping instead (`-p 8080:3000`).
 
+### Logging
+
+Since v0.1.18 Glint logs with [pino](https://github.com/pinojs/pino): one JSON object per line on stdout. Earlier versions printed plain text such as `[webhook] Posted AI summary to MR !42`, so update anything that parses or greps the old format when you upgrade.
+
+Each line has `level`, `time` (ISO 8601), `service` (`glint`) and `msg`, plus fields for the event being handled: `event` (`merge_request` or `release`), `projectId`, `mrIid` or `tag`, and `durationMs` when processing finishes. Failures carry an `error` field with a one-line description (method, path, status, message). Request headers are never logged, so `GITLAB_TOKEN` stays out of the logs.
+
+```json
+{"level":"info","time":"2026-11-14T20:15:02.311Z","service":"glint","event":"merge_request","projectId":12,"mrIid":42,"durationMs":8423,"msg":"Posted AI summary"}
+```
+
+| `LOG_LEVEL` | Logs |
+| :--- | :--- |
+| `warn` | Only problems: rejected webhooks (bad token or signature, invalid payload) and failed processing |
+| `info` (default) | Also startup, and each event processed with its outcome and duration |
+| `debug` | Also webhooks that were ignored (unhandled event types and actions) |
+
+The value is case-insensitive; anything else stops Glint at startup. To read the logs by eye, pipe them through [pino-pretty](https://github.com/pinojs/pino-pretty) (`docker logs glint | npx pino-pretty`) or filter them with `jq`, for example `docker logs glint | jq 'select(.level=="error")'`.
+
 ---
 
 ## Example `.env`
@@ -90,6 +109,9 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxx
 
 # Private or self-signed CA for GitLab
 # GITLAB_CA_FILE=/path/to/ca.crt
+
+# fatal, error, warn, info, debug, trace or silent
+# LOG_LEVEL=info
 ```
 
 The repository ships the same template as [`webhook-receiver/.env.example`](https://github.com/smith8ca/Glint/blob/main/webhook-receiver/.env.example).
@@ -104,3 +126,4 @@ The repository ships the same template as [`webhook-receiver/.env.example`](http
 | `At least one of WEBHOOK_SECRET or WEBHOOK_SIGNING_TOKEN must be set` | No webhook authentication configured. |
 | `GITLAB_CA_FILE: cannot read "/certs/ca.crt": ENOENT` | The CA file path is wrong, or the file isn't mounted into the container. |
 | `GITLAB_CA_FILE: "/certs/ca.crt" does not contain a PEM certificate` | The file exists but isn't PEM (for example a DER `.cer`). Convert it with `openssl x509 -inform der -in ca.cer -out ca.crt`. |
+| `LOG_LEVEL must be one of fatal, error, warn, info, debug, trace, silent (got "verbose")` | `LOG_LEVEL` isn't a level pino knows. |
