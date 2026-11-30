@@ -22,9 +22,9 @@ Glint holds two powerful credentials (a GitLab `api` token and an AI provider AP
 
 ### Prompt injection
 
-MR titles, descriptions, diffs and commit messages are sent to Claude verbatim. Anyone who can open an MR can write text intended to steer the summary — for example, to make a risky change look harmless.
+MR titles, descriptions, diffs and commit messages are sent to the AI model verbatim. Anyone who can open an MR can write text intended to steer the summary — for example, to make a risky change look harmless.
 
-Glint gives Claude **no tools** and only ever posts the text it returns, so the impact is limited to misleading or unwanted content in a comment or release description. Treat AI output as untrusted: it is labelled as AI-generated, and reviewers should read the diff themselves.
+Glint gives the model **no tools** and only ever posts the text it returns, so the impact is limited to misleading or unwanted content in a comment or release description. Treat AI output as untrusted: it is labelled as AI-generated, and reviewers should read the diff themselves.
 
 ### Data sent to the AI provider
 

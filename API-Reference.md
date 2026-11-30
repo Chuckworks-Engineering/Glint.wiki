@@ -138,7 +138,7 @@ All calls go to `GITLAB_BASE_URL` with the header `PRIVATE-TOKEN: <GITLAB_TOKEN>
 
 ### MR comment
 
-Claude is asked for three sections, and Glint wraps the reply:
+The model is asked for three sections, and Glint wraps the reply:
 
 ```markdown
 ## AI-Generated MR Summary
@@ -155,7 +155,7 @@ The prompt includes the MR title, author, source and target branches, descriptio
 
 ### Release description
 
-Claude is asked for user-facing Markdown under whichever of these headings apply: 🚀 New Features, 🐛 Bug Fixes, ♻️ Improvements, ⚠️ Breaking Changes, 🔧 Internal / Chores. It infers categories from commit prefixes such as `feat:` and `fix:`. Glint appends:
+The model is asked for user-facing Markdown under whichever of these headings apply: 🚀 New Features, 🐛 Bug Fixes, ♻️ Improvements, ⚠️ Breaking Changes, 🔧 Internal / Chores. It infers categories from commit prefixes such as `feat:` and `fix:`. Glint appends:
 
 ```markdown
 ---

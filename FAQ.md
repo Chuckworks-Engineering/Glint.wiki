@@ -69,7 +69,7 @@ Yes. The image is published for `linux/arm64` as well as `linux/amd64`.
 
 ### How are versions numbered?
 
-Every merge into `main` adds one to the patch number (`v0.1.15` → `v0.1.16`). See [CI/CD and Releases](CI-CD-and-Releases).
+Glint follows [Semantic Versioning](https://semver.org/); v1.0.0 is the first stable release. Every merge into `main` cuts a release: normally the next patch (`v1.0.0` → `v1.0.1`), or a minor or major version when the CHANGELOG says so. See [CI/CD and Releases](CI-CD-and-Releases).
 
 ### Was Glint written with AI?
 

@@ -31,7 +31,7 @@ The image is based on `node:22-alpine`, runs as the unprivileged user `glint` (U
 docker run -d --name glint --restart unless-stopped \
   -p 3000:3000 \
   --env-file /etc/glint/glint.env \
-  ghcr.io/smith8ca/glint:v0.1.16
+  ghcr.io/smith8ca/glint:v1.0.0
 ```
 
 ### Docker Compose
@@ -47,7 +47,7 @@ A minimal production file:
 ```yaml
 services:
   glint:
-    image: ghcr.io/smith8ca/glint:v0.1.16
+    image: ghcr.io/smith8ca/glint:v1.0.0
     container_name: glint
     env_file:
       - ./glint.env

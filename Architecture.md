@@ -50,7 +50,7 @@ Glint/
 │   └── .env.example
 ├── e2e-test/                  # End-to-end harness (never deployed)
 │   └── src/
-│       ├── index.ts           # Orchestrates mock GitLab + real receiver + real Claude
+│       ├── index.ts           # Orchestrates mock GitLab + real receiver + real AI model
 │       ├── mockGitlab.ts      # Fake GitLab API that serves fixtures and captures notes
 │       └── fixtures/          # Sample webhook payload, MR details and diff
 ├── .github/workflows/         # GitHub Actions: ci.yml, release.yml
@@ -118,7 +118,7 @@ sequenceDiagram
 
 ### Respond first, work later
 
-GitLab expects a webhook response within seconds and marks slow deliveries as failed. Fetching diffs and waiting for Claude can take much longer, so the route sends `202 Accepted` as soon as the request is validated and runs the rest in an async function. Errors in that function are caught and logged with `describeError()`; they can't reach the HTTP response, which has already been sent.
+GitLab expects a webhook response within seconds and marks slow deliveries as failed. Fetching diffs and waiting for the AI model can take much longer, so the route sends `202 Accepted` as soon as the request is validated and runs the rest in an async function. Errors in that function are caught and logged with `describeError()`; they can't reach the HTTP response, which has already been sent.
 
 Consequence: there is no retry and no feedback to GitLab when background work fails. The log is the only record. Retries and a work queue are on the [roadmap](https://github.com/smith8ca/Glint/blob/main/ROADMAP.md).
 

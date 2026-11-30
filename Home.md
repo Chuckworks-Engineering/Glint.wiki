@@ -38,7 +38,7 @@ It runs on your own infrastructure next to GitLab. The only traffic that leaves 
 sequenceDiagram
     participant GL as GitLab
     participant G as Glint
-    participant C as Claude API
+    participant C as AI provider
     GL->>G: Merge Request Hook / Release Hook
     G-->>GL: 202 Accepted (immediately)
     G->>GL: Fetch MR diff, or commits between tags
@@ -47,7 +47,7 @@ sequenceDiagram
     G->>GL: Post MR comment, or update release description
 ```
 
-Glint answers the webhook straight away and does the slow work (GitLab API calls and the Claude request) in the background, so GitLab never times out waiting for it.
+Glint answers the webhook straight away and does the slow work (GitLab API calls and the AI request) in the background, so GitLab never times out waiting for it.
 
 ---
 

@@ -1,5 +1,5 @@
 
-Glint ships pipelines for GitHub Actions (used by this repository) and for self-hosted GitLab (for people who mirror Glint into their own GitLab). Both follow the same model: work merges into `dev`, and every merge into `main` cuts a patch release.
+Glint ships pipelines for GitHub Actions (used by this repository) and for self-hosted GitLab (for people who mirror Glint into their own GitLab). Both follow the same model: work merges into `dev`, and every merge into `main` cuts a release. Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
@@ -35,11 +35,11 @@ Runs on every push to `dev` or `main`, after the full CI suite passes.
 | Branch | Result |
 | :--- | :--- |
 | `dev` | Pushes `ghcr.io/smith8ca/glint:dev` |
-| `main` | Computes the next patch version, pushes `:vX.Y.Z` and `:latest`, creates the tag and a GitHub Release with generated notes |
+| `main` | Computes the next version, pushes `:vX.Y.Z` and `:latest`, creates the tag and a GitHub Release with generated notes |
 
 Images are built for `linux/amd64` and `linux/arm64` with Buildx and QEMU, use the GitHub Actions build cache, and carry build attestations.
 
-**Version numbers.** The workflow takes the highest existing `vX.Y.Z` tag and adds one to the patch number. Minor and major bumps are made by pushing the new base tag by hand (for example `v0.2.0`) — the next release then continues from it.
+**Version numbers.** The workflow reads the newest versioned heading in `CHANGELOG.md`, such as `## [1.1.0]`. If it is higher than the highest existing `vX.Y.Z` tag, that becomes the version: this is how a minor or major release is made (v1.0.0 was the first). Otherwise the workflow adds one to the patch number of the highest tag. The GitLab CI `release` job uses the same rule.
 
 **Duplicate guard.** A **Check release tag** job looks for a `vX.Y.Z` tag on the pushed commit. On `main`, if one exists, **Publish** is skipped with a notice, so pushing an already-released commit doesn't cut a second release.
 
