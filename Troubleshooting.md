@@ -124,7 +124,7 @@ By design: only `open` and `reopen` actions are summarised. Pushing to an open M
 - Small local models can lose track of a long diff even under the limit. Lower `MAX_DIFF_CHARS` or use a larger model.
 - Replies are limited to 1,024 tokens, so very long summaries can stop mid-sentence.
 
-Smaller, focused MRs get better summaries. Filtering out lock files and generated code is on the [roadmap](https://github.com/smith8ca/Glint/blob/main/ROADMAP.md).
+Smaller, focused MRs get better summaries. Filtering out lock files and generated code is on the [roadmap](https://github.com/Chuckworks-Engineering/Glint/blob/main/ROADMAP.md).
 
 ---
 
@@ -144,4 +144,4 @@ Smaller, focused MRs get better summaries. Filtering out lock files and generate
 
 ## Still stuck?
 
-Open an [issue](https://github.com/smith8ca/Glint/issues) with the Glint version (image tag or commit), the relevant log lines (remove tokens and internal hostnames), the webhook's response from **Recent events**, and your GitLab version. For security problems, see [Security → Reporting a vulnerability](Security#reporting-a-vulnerability) instead.
+Open an [issue](https://github.com/Chuckworks-Engineering/Glint/issues) with the Glint version (image tag or commit), the relevant log lines (remove tokens and internal hostnames), the webhook's response from **Recent events**, and your GitLab version. For security problems, see [Security → Reporting a vulnerability](Security#reporting-a-vulnerability) instead.

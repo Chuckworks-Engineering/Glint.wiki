@@ -1,5 +1,5 @@
 
-How to work on Glint's code: local setup, tests, conventions and the contribution workflow. The short version is in [CONTRIBUTING.md](https://github.com/smith8ca/Glint/blob/main/CONTRIBUTING.md).
+How to work on Glint's code: local setup, tests, conventions and the contribution workflow. The short version is in [CONTRIBUTING.md](https://github.com/Chuckworks-Engineering/Glint/blob/main/CONTRIBUTING.md).
 
 ---
 
@@ -8,7 +8,7 @@ How to work on Glint's code: local setup, tests, conventions and the contributio
 Requires Node.js 22+, and [gitleaks](https://github.com/gitleaks/gitleaks#installing) for the pre-commit hook.
 
 ```bash
-git clone https://github.com/smith8ca/Glint.git
+git clone https://github.com/Chuckworks-Engineering/Glint.git
 cd Glint
 
 cd webhook-receiver && npm install

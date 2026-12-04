@@ -34,7 +34,7 @@ Runs on every push to `dev` or `main`, after the full CI suite passes.
 
 | Branch | Result |
 | :--- | :--- |
-| `dev` | Pushes `ghcr.io/smith8ca/glint:dev` |
+| `dev` | Pushes `ghcr.io/chuckworks-engineering/glint:dev` |
 | `main` | Computes the next version, pushes `:vX.Y.Z` and `:latest`, creates the tag and a GitHub Release with generated notes |
 
 Images are built for `linux/amd64` and `linux/arm64` with Buildx and QEMU, use the GitHub Actions build cache, and carry build attestations.
@@ -53,7 +53,7 @@ No repository secrets are needed: the built-in `GITHUB_TOKEN` pushes to GHCR and
 2. **Open a pull request from `dev` into `main`**, titled `Release vX.Y.Z`.
 3. **Merge it** once CI passes. Don't squash: a merge commit keeps `dev` and `main` histories aligned.
 4. `release.yml` tags the merge commit, publishes the images and creates the GitHub Release (about two minutes).
-5. **Check** the run in the Actions tab, the new entry under [Releases](https://github.com/smith8ca/Glint/releases), and that `ghcr.io/smith8ca/glint:vX.Y.Z` pulls.
+5. **Check** the run in the Actions tab, the new entry under [Releases](https://github.com/Chuckworks-Engineering/Glint/releases), and that `ghcr.io/chuckworks-engineering/glint:vX.Y.Z` pulls.
 
 Never push directly to `main`.
 
@@ -98,4 +98,4 @@ If Glint is itself configured as a webhook on that GitLab project, its Release H
 | `SONAR_PROJECT_KEY` | No | Overrides `sonar.projectKey` in `sonar-project.properties` |
 | `PROD_URL`, `DEVL_URL` | No | Links shown under **Operate → Environments** |
 
-Publish jobs expect **shell runners** tagged `shell` (no Docker-in-Docker). If the registry uses a private CA, each runner host must trust it under `/etc/docker/certs.d/<registry-host>/ca.crt` — the README's [GitLab CI section](https://github.com/smith8ca/Glint#gitlab-ci-self-hosted) has a one-time setup command.
+Publish jobs expect **shell runners** tagged `shell` (no Docker-in-Docker). If the registry uses a private CA, each runner host must trust it under `/etc/docker/certs.d/<registry-host>/ca.crt` — the README's [GitLab CI section](https://github.com/Chuckworks-Engineering/Glint#gitlab-ci-self-hosted) has a one-time setup command.

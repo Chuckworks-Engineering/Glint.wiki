@@ -172,7 +172,7 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxx
 # LOG_LEVEL=info
 ```
 
-The repository ships the same template as [`webhook-receiver/.env.example`](https://github.com/smith8ca/Glint/blob/main/webhook-receiver/.env.example).
+The repository ships the same template as [`webhook-receiver/.env.example`](https://github.com/Chuckworks-Engineering/Glint/blob/main/webhook-receiver/.env.example).
 
 ---
 

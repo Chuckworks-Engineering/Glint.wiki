@@ -81,4 +81,4 @@ A `202` only means Glint accepted the event. The summary itself is produced in t
 | Release | `update`, `delete` | Nothing (`200 Ignored`) |
 | Anything else | — | Nothing (`200 Ignored`) |
 
-New commits pushed to an open MR don't trigger a new summary. To get a fresh one, close and reopen the MR. Re-summarising on update is on the [roadmap](https://github.com/smith8ca/Glint/blob/main/ROADMAP.md).
+New commits pushed to an open MR don't trigger a new summary. To get a fresh one, close and reopen the MR. Re-summarising on update is on the [roadmap](https://github.com/Chuckworks-Engineering/Glint/blob/main/ROADMAP.md).

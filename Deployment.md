@@ -17,11 +17,11 @@ Images are published to GitHub Container Registry for `linux/amd64` and `linux/a
 
 | Tag | Contents |
 | :--- | :--- |
-| `ghcr.io/smith8ca/glint:vX.Y.Z` | A specific release — **recommended for production** |
-| `ghcr.io/smith8ca/glint:latest` | The most recent release |
-| `ghcr.io/smith8ca/glint:dev` | The current `dev` branch — unreleased, for testing only |
+| `ghcr.io/chuckworks-engineering/glint:vX.Y.Z` | A specific release — **recommended for production** |
+| `ghcr.io/chuckworks-engineering/glint:latest` | The most recent release |
+| `ghcr.io/chuckworks-engineering/glint:dev` | The current `dev` branch — unreleased, for testing only |
 
-Pin a version tag so an update only happens when you choose it; see [Releases](https://github.com/smith8ca/Glint/releases) for what changed.
+Pin a version tag so an update only happens when you choose it; see [Releases](https://github.com/Chuckworks-Engineering/Glint/releases) for what changed.
 
 The image is based on `node:22-alpine`, runs as the unprivileged user `glint` (UID 1001), listens on port `3000`, and has a built-in health check against `GET /health`. It contains no configuration or secrets.
 
@@ -31,15 +31,15 @@ The image is based on `node:22-alpine`, runs as the unprivileged user `glint` (U
 docker run -d --name glint --restart unless-stopped \
   -p 3000:3000 \
   --env-file /etc/glint/glint.env \
-  ghcr.io/smith8ca/glint:v1.0.0
+  ghcr.io/chuckworks-engineering/glint:v1.0.1
 ```
 
 ### Docker Compose
 
-The repository's [`docker-compose.yml`](https://github.com/smith8ca/Glint/blob/main/docker-compose.yml) is an **example** with placeholder values. Before using it:
+The repository's [`docker-compose.yml`](https://github.com/Chuckworks-Engineering/Glint/blob/main/docker-compose.yml) is an **example** with placeholder values. Before using it:
 
 1. **Credentials.** The example sets placeholder values inline under `environment:`. Either replace them, or — better — delete the `environment:` block and uncomment `env_file:` so values come from `webhook-receiver/.env`. Values under `environment:` take precedence over `env_file:`, so leaving the placeholders in place would override your real `.env`.
-2. **Image.** It builds from source (`build: ./webhook-receiver`). To use the published image, replace `build:` with `image: ghcr.io/smith8ca/glint:vX.Y.Z`.
+2. **Image.** It builds from source (`build: ./webhook-receiver`). To use the published image, replace `build:` with `image: ghcr.io/chuckworks-engineering/glint:vX.Y.Z`.
 3. **Network.** It joins an external Docker network called `docker-shared`, intended for a reverse proxy on the same host. Create it once with `docker network create docker-shared`, or remove the `networks:` block to use Compose's default network.
 
 A minimal production file:
@@ -47,7 +47,7 @@ A minimal production file:
 ```yaml
 services:
   glint:
-    image: ghcr.io/smith8ca/glint:v1.0.0
+    image: ghcr.io/chuckworks-engineering/glint:v1.0.1
     container_name: glint
     env_file:
       - ./glint.env
@@ -74,7 +74,7 @@ Configuration is read when the container starts, so changing the env file only n
 Requires Node.js 22 or later.
 
 ```bash
-git clone https://github.com/smith8ca/Glint.git
+git clone https://github.com/Chuckworks-Engineering/Glint.git
 cd Glint/webhook-receiver
 npm ci
 npm run build                     # compiles TypeScript to dist/
@@ -169,7 +169,7 @@ Glint keeps no state, so several instances behind a load balancer work. Each del
 - **Docker:** change the tag and recreate the container (`docker compose pull && docker compose up -d`).
 - **Source:** `git pull`, then `npm ci && npm run build` in `webhook-receiver/`, then restart the service.
 
-Check the [changelog](https://github.com/smith8ca/Glint/blob/main/CHANGELOG.md) for new or changed settings before updating.
+Check the [changelog](https://github.com/Chuckworks-Engineering/Glint/blob/main/CHANGELOG.md) for new or changed settings before updating.
 
 ---
 

@@ -17,7 +17,7 @@ The fix is to tell Glint which CA to trust — **not** to turn verification off.
      -p 3000:3000 --env-file glint.env \
      -v /etc/glint/ca.crt:/certs/ca.crt:ro \
      -e GITLAB_CA_FILE=/certs/ca.crt \
-     ghcr.io/smith8ca/glint:latest
+     ghcr.io/chuckworks-engineering/glint:latest
    ```
 
    The repository's `docker-compose.yml` has the matching `GITLAB_CA_FILE` and `volumes:` lines commented out.

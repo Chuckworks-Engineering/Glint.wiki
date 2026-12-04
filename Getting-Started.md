@@ -41,7 +41,7 @@ Restrict who can read the file: `chmod 600 glint.env`. All settings are describe
 docker run -d --name glint --restart unless-stopped \
   -p 3000:3000 \
   --env-file glint.env \
-  ghcr.io/smith8ca/glint:latest
+  ghcr.io/chuckworks-engineering/glint:latest
 ```
 
 Check that it is up:
