@@ -7,6 +7,7 @@
 - [GitLab Webhook Setup](GitLab-Webhook-Setup)
 - [Deployment](Deployment)
 - [Private CA and TLS](Private-CA-and-TLS)
+- [Local Models and Context Length](Local-Models-and-Context-Length)
 - [Security](Security)
 
 **Reference**

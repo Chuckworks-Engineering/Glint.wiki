@@ -107,7 +107,7 @@ How the OpenAI-compatible provider behaves:
 
 ### Diff size
 
-`MAX_DIFF_CHARS` (default `20000`, minimum `1000`) caps how much diff text is sent to the model, for either provider. Anything beyond it is cut and the model is told so. Lower it for local models with a small context window: if summaries ignore later files or come back empty, the diff is probably overflowing the model's context.
+`MAX_DIFF_CHARS` (default `20000`, minimum `1000`) caps how much diff text is sent to the model, for either provider. Anything beyond it is cut and the model is told so. Lower it for local models with a small context window: if summaries ignore later files or come back empty, the diff is probably overflowing the model's context. With Ollama, the context window itself is set on the Ollama side; see [Local Models and Context Length](Local-Models-and-Context-Length).
 
 ### Model
 

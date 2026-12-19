@@ -22,6 +22,7 @@ It runs on your own infrastructure next to GitLab. The only traffic that leaves 
 | Connect a GitLab project or group                | [GitLab Webhook Setup](GitLab-Webhook-Setup)  |
 | Run it in production (Docker, systemd, proxy)    | [Deployment](Deployment)                      |
 | Talk to a GitLab with a private or self-signed CA | [Private CA and TLS](Private-CA-and-TLS)     |
+| Run with a local model (Ollama context length)   | [Local Models and Context Length](Local-Models-and-Context-Length) |
 | Understand the threat model and hardening        | [Security](Security)                          |
 | Look up endpoints, payloads and output format    | [API Reference](API-Reference)                |
 | Understand how the code is put together          | [Architecture](Architecture)                  |

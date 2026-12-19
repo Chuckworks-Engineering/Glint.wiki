@@ -71,7 +71,7 @@ A `413 Payload Too Large` means the JSON body exceeded Express's default 100 KB 
 | `rate_limit_error`, `overloaded_error`, `credit` / billing | Anthropic rate limit, temporary overload, or no credit. Check the Anthropic Console. Glint doesn't retry; close and reopen the MR to try again. |
 | `POST /chat/completions failed with status 401` | OpenAI-compatible provider: `OPENAI_API_KEY` is missing, wrong or revoked. |
 | `POST /chat/completions failed with status 404` | `OPENAI_MODEL` isn't available on that server (for Ollama, run `ollama pull <model>`), or `OPENAI_BASE_URL` is missing its `/v1` path. |
-| `Unexpected response structure from the OpenAI-compatible API` | The server replied without text. Often the diff overflowed a small model's context: lower `MAX_DIFF_CHARS`. Otherwise the server isn't really OpenAI-compatible. |
+| `Unexpected response structure from the OpenAI-compatible API` | The server replied without text. Often the diff overflowed a small model's context: lower `MAX_DIFF_CHARS` or raise the model's context length (see [Local Models and Context Length](Local-Models-and-Context-Length)). Otherwise the server isn't really OpenAI-compatible. |
 | `timeout of 300000ms exceeded` | A local model took over five minutes. Use a smaller model, a GPU, or a lower `MAX_DIFF_CHARS`. |
 
 If nothing at all is logged after the `202`, check that you're looking at the right instance (several replicas, or an old container still running).
@@ -121,7 +121,7 @@ By design: only `open` and `reopen` actions are summarised. Pushing to an open M
 
 - MRs with more than 100 changed files: only the first 100 are fetched.
 - Diffs over 20,000 characters (`MAX_DIFF_CHARS`) are cut, and the prompt says so; the summary may mention it.
-- Small local models can lose track of a long diff even under the limit. Lower `MAX_DIFF_CHARS` or use a larger model.
+- Small local models can lose track of a long diff even under the limit, and Ollama's default context window is often smaller than a full prompt. Lower `MAX_DIFF_CHARS`, raise the context length, or use a larger model; see [Local Models and Context Length](Local-Models-and-Context-Length).
 - Replies are limited to 1,024 tokens, so very long summaries can stop mid-sentence.
 
 Smaller, focused MRs get better summaries. Filtering out lock files and generated code is on the [roadmap](https://github.com/Chuckworks-Engineering/Glint/blob/main/ROADMAP.md).
